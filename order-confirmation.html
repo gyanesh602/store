@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmation - ElectroMart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">ElectroMart</div>
+    <nav>
+      <a href="index.html">🏠 Home</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 style="text-align:center;margin:20px 0;">Thank You for Your Order!</h1>
+    <div class="checkout-container">
+      <div class="order-summary" id="confirmation-summary">
+        <h2>Order Details</h2>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 ElectroMart. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const order=JSON.parse(localStorage.getItem("lastOrder"));
+    const container=document.getElementById("confirmation-summary");
+    if(order){
+      container.innerHTML+=order.items.map(i=>`
+        <div class="summary-item">
+          <span>${i.name} x ${i.qty}</span>
+          <span>₹${i.price*i.qty}</span>
+        </div>
+      `).join('');
+      container.innerHTML+=`
+        <p>Total Items: ${order.totalItems}</p>
+        <p>Total Price: ₹${order.totalPrice}</p>
+        <p>Shipping to: ${order.customer.name}, ${order.customer.address}</p>
+        <p>Email: ${order.customer.email}</p>
+        <p>Phone: ${order.customer.phone}</p>
+        <button class="buy-btn" onclick="window.location.href='index.html'">Continue Shopping</button>
+      `;
+    } else {
+      container.innerHTML="<p>No order found.</p>";
+    }
+  </script>
+</body>
+</html>

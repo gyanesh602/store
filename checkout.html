@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - ElectroMart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">ElectroMart</div>
+    <nav>
+      <a href="index.html">🏠 Home</a>
+      <a href="cart.html">🛒 Cart</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 style="text-align:center;margin:20px 0;">Checkout</h1>
+    <div class="checkout-container">
+      <form id="checkout-form">
+        <h2>Billing Details</h2>
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required>
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" required>
+        <label for="address">Address</label>
+        <textarea id="address" rows="4" required></textarea>
+        <button type="submit" class="buy-btn">Place Order</button>
+      </form>
+
+      <div class="order-summary">
+        <h2>Order Summary</h2>
+        <div id="summary-items"></div>
+        <p>Total Items: <span id="summary-total-items">0</span></p>
+        <p>Total Price: ₹<span id="summary-total-price">0</span></p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 ElectroMart. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>loadCheckoutPage();</script>
+</body>
+</html>

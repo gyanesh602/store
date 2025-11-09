@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart - ElectroMart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">ElectroMart</div>
+    <nav>
+      <a href="index.html">🏠 Home</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 style="text-align:center;margin:20px 0;">Your Cart</h1>
+    <section id="cart-items" class="cart-items"></section>
+    <section class="cart-summary">
+      <h2>Order Summary</h2>
+      <p>Total Items: <span id="total-items">0</span></p>
+      <p>Total Price: ₹<span id="total-price">0</span></p>
+      <button class="buy-btn" onclick="checkout()">Proceed to Checkout</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 ElectroMart. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>loadCartPage();</script>
+</body>
+</html>
